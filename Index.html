@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rekap Latihan Ali — Juli–Agustus 2026</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, sans-serif; background: #0f1117; color: #e8e8e4; padding: 20px; max-width: 900px; margin: 0 auto; }
+h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+h2 { font-size: 14px; font-weight: 600; color: rgba(232,232,228,0.5); margin-bottom: 20px; }
+.section-title { font-size: 11px; font-weight: 600; color: rgba(232,232,228,0.35); text-transform: uppercase; letter-spacing: 0.12em; margin: 24px 0 10px; display: flex; align-items: center; gap: 10px; }
+.section-title::after { content: ''; flex: 1; height: 0.5px; background: rgba(255,255,255,0.08); }
+
+/* HERO STATS */
+.hero-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 24px; }
+.hero-card { background: rgba(255,255,255,0.04); border-radius: 12px; padding: 14px; border: 1px solid rgba(255,255,255,0.06); }
+.hero-label { font-size: 11px; color: rgba(232,232,228,0.4); margin-bottom: 5px; }
+.hero-val { font-size: 24px; font-weight: 700; line-height: 1; }
+.hero-sub { font-size: 11px; color: rgba(232,232,228,0.35); margin-top: 4px; }
+.c-green { color: #1EC878; }
+.c-blue { color: #5BA8FF; }
+.c-amber { color: #FFBE32; }
+.c-pink { color: #FF6B9D; }
+.c-white { color: #e8e8e4; }
+
+/* WEEK SUMMARY */
+.week-grid { display: grid; gap: 8px; }
+.week-card { background: rgba(255,255,255,0.03); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.06); }
+.week-header { display: grid; grid-template-columns: 70px 80px 1fr 110px 110px 90px 70px; gap: 8px; align-items: center; padding: 12px 16px; cursor: pointer; transition: background 0.15s; }
+.week-header:hover { background: rgba(255,255,255,0.03); }
+.week-num { font-weight: 700; font-size: 14px; }
+.fase-badge { font-size: 10px; padding: 2px 8px; border-radius: 10px; font-weight: 600; text-align: center; }
+.fase-base { background: rgba(30,200,120,0.12); color: #1EC878; }
+.fase-deload { background: rgba(91,168,255,0.12); color: #5BA8FF; }
+.week-stat { font-size: 13px; font-weight: 500; }
+.week-stat-label { font-size: 10px; color: rgba(232,232,228,0.35); margin-top: 1px; }
+.week-note { font-size: 11px; color: rgba(232,232,228,0.35); font-style: italic; }
+.chevron { color: rgba(232,232,228,0.3); font-size: 12px; text-align: right; transition: transform 0.2s; }
+.chevron.open { transform: rotate(180deg); }
+
+/* SESSION TABLE */
+.session-table { display: none; border-top: 1px solid rgba(255,255,255,0.06); }
+.session-table.open { display: block; }
+.table-header { display: grid; grid-template-columns: 45px 1fr 90px 110px 85px 75px 55px; gap: 6px; padding: 8px 16px; background: rgba(255,255,255,0.02); font-size: 10px; color: rgba(232,232,228,0.3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+.session-row { display: grid; grid-template-columns: 45px 1fr 90px 110px 85px 75px 55px; gap: 6px; padding: 9px 16px; border-top: 0.5px solid rgba(255,255,255,0.04); align-items: center; font-size: 12px; transition: background 0.1s; }
+.session-row:hover { background: rgba(255,255,255,0.02); }
+.day-tag { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: rgba(255,255,255,0.07); color: rgba(232,232,228,0.6); text-align: center; }
+.trail-badge { font-size: 10px; padding: 1px 6px; border-radius: 3px; background: rgba(255,190,50,0.15); color: #FFBE32; margin-left: 5px; }
+.session-name { color: rgba(232,232,228,0.75); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.re-bar { height: 4px; border-radius: 2px; margin-top: 4px; }
+
+/* PROGRESS SECTION */
+.progress-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.prog-card { background: rgba(255,255,255,0.03); border-radius: 12px; padding: 14px; border: 1px solid rgba(255,255,255,0.06); }
+.prog-title { font-size: 12px; font-weight: 600; color: rgba(232,232,228,0.6); margin-bottom: 10px; }
+.prog-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.prog-week { font-size: 10px; color: rgba(232,232,228,0.3); min-width: 24px; }
+.prog-track { flex: 1; height: 6px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 3px; }
+.prog-val { font-size: 11px; min-width: 48px; text-align: right; }
+
+/* W8 ANALYSIS */
+.w8-box { background: rgba(91,168,255,0.06); border: 1px solid rgba(91,168,255,0.15); border-radius: 12px; padding: 16px; margin-top: 16px; }
+.alert { border-radius: 8px; padding: 10px 14px; font-size: 12px; margin-bottom: 8px; display: flex; gap: 8px; align-items: flex-start; }
+.ag { background: rgba(30,200,120,0.08); color: #1EC878; border-left: 3px solid #1EC878; }
+.aa { background: rgba(255,190,50,0.08); color: #FFBE32; border-left: 3px solid #FFBE32; }
+.atitle { font-weight: 600; margin-bottom: 1px; }
+
+/* FOOTER */
+.footer { margin-top: 24px; padding-top: 16px; border-top: 0.5px solid rgba(255,255,255,0.06); font-size: 11px; color: rgba(232,232,228,0.25); text-align: center; }
+</style>
+</head>
+<body>
+
+<h1>📊 Rekap Latihan BTS100 Prep</h1>
+<h2>Ali Yakub Biantoro · Juli – Agustus 2026 · W1–W8</h2>
+
+<!-- HERO STATS -->
+<div class="section-title">Total keseluruhan</div>
+<div class="hero-grid">
+  <div class="hero-card">
+    <div class="hero-label">Total Jarak</div>
+    <div class="hero-val c-green">301.27</div>
+    <div class="hero-sub">kilometer</div>
+  </div>
+  <div class="hero-card">
+    <div class="hero-label">Total Waktu</div>
+    <div class="hero-val c-blue">42j 05m</div>
+    <div class="hero-sub">moving time</div>
+  </div>
+  <div class="hero-card">
+    <div class="hero-label">Total Kalori</div>
+    <div class="hero-val c-amber">23,179</div>
+    <div class="hero-sub">kkal terbakar</div>
+  </div>
+  <div class="hero-card">
+    <div class="hero-label">Total Sesi</div>
+    <div class="hero-val c-white">34</div>
+    <div class="hero-sub">sesi lari</div>
+  </div>
+  <div class="hero-card">
+    <div class="hero-label">Avg per Sesi</div>
+    <div class="hero-val c-white">8.86</div>
+    <div class="hero-sub">km · 1j 14m</div>
+  </div>
+  <div class="hero-card">
+    <div class="hero-label">Trail Total</div>
+    <div class="hero-val c-amber">43.40</div>
+    <div class="hero-sub">km · 2 sesi</div>
+  </div>
+  <div class="hero-card">
+    <div class="hero-label">Total Elevation</div>
+    <div class="hero-val c-pink">1,922</div>
+    <div class="hero-sub">meter D+</div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="section-title">Tren progress 8 minggu</div>
+<div class="progress-grid">
+  <div class="prog-card">
+    <div class="prog-title">Volume per minggu (km)</div>
+    <div class="prog-row"><span class="prog-week">W1</span><div class="prog-track"><div class="prog-fill" style="width:70%;background:rgba(240,80,80,0.6)"></div></div><span class="prog-val" style="color:rgba(232,232,228,0.5)">34.9</span></div>
+    <div class="prog-row"><span class="prog-week">W2</span><div class="prog-track"><div class="prog-fill" style="width:69%;background:rgba(240,80,80,0.5)"></div></div><span class="prog-val" style="color:rgba(232,232,228,0.5)">34.7</span></div>
+    <div class="prog-row"><span class="prog-week">W3</span><div class="prog-track"><div class="prog-fill" style="width:72%;background:rgba(255,190,50,0.6)"></div></div><span class="prog-val" style="color:#FFBE32">35.8</span></div>
+    <div class="prog-row"><span class="prog-week">W4</span><div class="prog-track"><div class="prog-fill" style="width:79%;background:rgba(255,190,50,0.7)"></div></div><span class="prog-val" style="color:#FFBE32">39.3</span></div>
+    <div class="prog-row"><span class="prog-week">W5</span><div class="prog-track"><div class="prog-fill" style="width:87%;background:rgba(30,200,120,0.7)"></div></div><span class="prog-val" style="color:#1EC878">43.3</span></div>
+    <div class="prog-row"><span class="prog-week">W6</span><div class="prog-track"><div class="prog-fill" style="width:100%;background:rgba(30,200,120,0.9)"></div></div><span class="prog-val" style="color:#1EC878">50.1</span></div>
+    <div class="prog-row"><span class="prog-week">W7</span><div class="prog-track"><div class="prog-fill" style="width:100%;background:#1EC878"></div></div><span class="prog-val" style="color:#1EC878">50.2</span></div>
+    <div class="prog-row"><span class="prog-week">W8</span><div class="prog-track"><div class="prog-fill" style="width:26%;background:rgba(91,168,255,0.6)"></div></div><span class="prog-val" style="color:#5BA8FF">13.0*</span></div>
+    <div style="font-size:10px;color:rgba(232,232,228,0.25);margin-top:6px">*W8 deload — 1 sesi tersisa (MCO)</div>
+  </div>
+  <div class="prog-card">
+    <div class="prog-title">Long run distance (km)</div>
+    <div class="prog-row"><span class="prog-week">W1</span><div class="prog-track"><div class="prog-fill" style="width:14%;background:rgba(240,80,80,0.6)"></div></div><span class="prog-val" style="color:rgba(232,232,228,0.5)">7.2</span></div>
+    <div class="prog-row"><span class="prog-week">W2</span><div class="prog-track"><div class="prog-fill" style="width:20%;background:rgba(240,80,80,0.5)"></div></div><span class="prog-val" style="color:rgba(232,232,228,0.5)">10.1</span></div>
+    <div class="prog-row"><span class="prog-week">W3</span><div class="prog-track"><div class="prog-fill" style="width:30%;background:rgba(255,190,50,0.6)"></div></div><span class="prog-val" style="color:#FFBE32">15.1</span></div>
+    <div class="prog-row"><span class="prog-week">W4</span><div class="prog-track"><div class="prog-fill" style="width:20%;background:rgba(255,190,50,0.5)"></div></div><span class="prog-val" style="color:#FFBE32">10.1</span></div>
+    <div class="prog-row"><span class="prog-week">W5</span><div class="prog-track"><div class="prog-fill" style="width:28%;background:rgba(30,200,120,0.7)"></div></div><span class="prog-val" style="color:#1EC878">14.1</span></div>
+    <div class="prog-row"><span class="prog-week">W6</span><div class="prog-track"><div class="prog-fill" style="width:46%;background:rgba(255,190,50,0.8)"></div></div><span class="prog-val" style="color:#FFBE32">22.9🏔️</span></div>
+    <div class="prog-row"><span class="prog-week">W7</span><div class="prog-track"><div class="prog-fill" style="width:34%;background:#1EC878"></div></div><span class="prog-val" style="color:#1EC878">17.1</span></div>
+    <div class="prog-row"><span class="prog-week">W8</span><div class="prog-track"><div class="prog-fill" style="width:14%;background:rgba(91,168,255,0.5)"></div></div><span class="prog-val" style="color:#5BA8FF">7.0</span></div>
+  </div>
+</div>
+
+<!-- WEEK SUMMARY TABLE -->
+<div class="section-title">Rekap per minggu — klik untuk detail sesi</div>
+<div class="week-grid">
+
+  <!-- W1 -->
+  <div class="week-card">
+    <div class="week-header" onclick="toggle('w1')">
+      <div><div class="week-num c-white">W1</div><div style="font-size:10px;color:rgba(232,232,228,0.3)">1–5 Jul</div></div>
+      <div><span class="fase-badge fase-base">BASE</span></div>
+      <div><div class="week-stat c-green">34.88 km</div><div class="week-stat-label">3 sesi</div></div>
+      <div><div class="week-stat">6j 06m 15d</div><div class="week-stat-label">durasi</div></div>
+      <div><div class="week-stat c-amber">2,783 kkal</div><div class="week-stat-label">kalori</div></div>
+      <div class="week-note">Trail 20.5km</div>
+      <div class="chevron" id="chev-w1">▼</div>
+    </div>
+    <div class="session-table" id="w1">
+      <div class="table-header"><span>Day</span><span>Nama</span><span>Tanggal</span><span>Durasi</span><span>Jarak</span><span>Kalori</span><span>RE</span></div>
+      <div class="session-row"><span class="day-tag">D2</span><span class="session-name">Vida Loop</span><span style="color:rgba(232,232,228,0.4)">02 Jul</span><span>47m 11d</span><span class="c-white">7.20 km</span><span>537 kkal</span><span style="color:#FFBE32">95</span></div>
+      <div class="session-row"><span class="day-tag">D3</span><span class="session-name">VIDA (Road)</span><span style="color:rgba(232,232,228,0.4)">04 Jul</span><span>49m 19d</span><span class="c-white">7.16 km</span><span>502 kkal</span><span style="color:rgba(232,232,228,0.5)">67</span></div>
+      <div class="session-row"><span class="day-tag">Bonus</span><span class="session-name">Cisadon Trail <span class="trail-badge">Trail</span></span><span style="color:rgba(232,232,228,0.4)">05 Jul</span><span>4j 29m</span><span class="c-amber">20.53 km</span><span>1,744 kkal</span><span style="color:#F05050">195</span></div>
+      <div style="padding:8px 16px;font-size:11px;color:rgba(232,232,228,0.3);background:rgba(255,255,255,0.01)">Total: 34.88 km · 6j 06m · 2,783 kkal</div>
+    </div>
+  </div>
+
+  <!-- W2 -->
+  <div class="week-card">
+    <div class="week-header" onclick="toggle('w2')">
+      <div><div class="week-num c-white">W2</div><div style="font-size:10px;color:rgba(232,232,228,0.3)">7–12 Jul</div></div>
+      <div><span class="fase-badge fase-base">BASE</span></div>
+      <div><div class="week-stat c-green">34.74 km</div><div class="week-stat-label">5 sesi</div></div>
+      <div><div class="week-stat">4j 28m 05d</div><div class="week-stat-label">durasi</div></div>
+      <div><div class="week-stat c-amber">2,438 kkal</div><div class="week-stat-label">kalori</div></div>
+      <div class="week-note">Z2 mulai ✓</div>
+      <div class="chevron" id="chev-w2">▼</div>
+    </div>
+    <div class="session-table" id="w2">
+      <div class="table-header"><span>Day</span><span>Nama</span><span>Tanggal</span><span>Durasi</span><span>Jarak</span><span>Kalori</span><span>RE</span></div>
+      <div class="session-row"><span class="day-tag">D1</span><span class="session-name">Vida Loop</span><span style="color:rgba(232,232,228,0.4)">07 Jul</span><span>42m 24d</span><span>6.51 km</span><span>477 kkal</span><span style="color:rgba(232,232,228,0.5)">72</span></div>
+      <div class="session-row"><span class="day-tag">D2</span><span class="session-name">Vida Loop — Z2 Membosankan ⭐</span><span style="color:rgba(232,232,228,0.4)">08 Jul</span><span>1j 00m</span><span>7.05 km</span><span>459 kkal</span><span style="color:#1EC878">20</span></div>
+      <div class="session-row"><span class="day-tag">D3</span><span class="session-name">Vida Loop — Z2 Mulai Terbiasa</span><span style="color:rgba(232,232,228,0.4)">10 Jul</span><span>38m 12d</span><span>5.06 km</span><span>364 kkal</span><span style="color:#1EC878">31</span></div>
+      <div class="session-row"><span class="day-tag">D4</span><span class="session-name">Vida Run — Dikejar Mobil 😅</span><span style="color:rgba(232,232,228,0.4)">11 Jul</span><span>1j 14m</span><span>10.10 km</span><span>735 kkal</span><span style="color:#FFBE32">88</span></div>
+      <div class="session-row"><span class="day-tag">D5</span><span class="session-name">New Track — Recovery</span><span style="color:rgba(232,232,228,0.4)">12 Jul</span><span>51m 59d</span><span>6.01 km</span><span>403 kkal</span><span style="color:#1EC878">14</span></div>
+      <div style="padding:8px 16px;font-size:11px;color:rgba(232,232,228,0.3);background:rgba(255,255,255,0.01)">Total: 34.74 km · 4j 28m · 2,438 kkal</div>
+    </div>
+  </div>
+
+  <!-- W3 -->
+  <div class="week-card">
+    <div class="week-header" onclick="toggle('w3')">
+      <div><div class="week-num c-white">W3</div><div style="font-size:10px;color:rgba(232,232,228,0.3)">14–18 Jul</div></div>
+      <div><span class="fase-badge fase-base">BASE</span></div>
+      <div><div class="week-stat c-green">35.79 km</div><div class="week-stat-label">4 sesi</div></div>
+      <div><div class="week-stat">4j 43m 49d</div><div class="week-stat-label">durasi</div></div>
+      <div><div class="week-stat c-amber">2,502 kkal</div><div class="week-stat-label">kalori</div></div>
+      <div class="week-note">LR 15km ⭐</div>
+      <div class="chevron" id="chev-w3">▼</div>
+    </div>
+    <div class="session-table" id="w3">
+      <div class="table-header"><span>Day</span><span>Nama</span><span>Tanggal</span><span>Durasi</span><span>Jarak</span><span>Kalori</span><span>RE</span></div>
+      <div class="session-row"><span class="day-tag">D1</span><span class="session-name">Vida Loop — Flu + Meriang 🤒</span><span style="color:rgba(232,232,228,0.4)">14 Jul</span><span>59m 21d</span><span>7.20 km</span><span>498 kkal</span><span style="color:rgba(232,232,228,0.5)">61</span></div>
+      <div class="session-row"><span class="day-tag">D2</span><span class="session-name">Vida Loop — Zone 2 Again</span><span style="color:rgba(232,232,228,0.4)">15 Jul</span><span>59m 31d</span><span>7.21 km</span><span>492 kkal</span><span style="color:#1EC878">26</span></div>
+      <div class="session-row"><span class="day-tag">D3</span><span class="session-name">Vida Loop — Easy Run</span><span style="color:rgba(232,232,228,0.4)">17 Jul</span><span>51m 00d</span><span>6.33 km</span><span>436 kkal</span><span style="color:#1EC878">37</span></div>
+      <div class="session-row"><span class="day-tag">D4</span><span class="session-name">Track 1.1 — Long Run 15km 🏆</span><span style="color:rgba(232,232,228,0.4)">18 Jul</span><span>1j 53m</span><span class="c-green">15.06 km</span><span>1,076 kkal</span><span style="color:#FFBE32">124</span></div>
+      <div style="padding:8px 16px;font-size:11px;color:rgba(232,232,228,0.3);background:rgba(255,255,255,0.01)">Total: 35.79 km · 4j 43m · 2,502 kkal</div>
+    </div>
+  </div>
+
+  <!-- W4 -->
+  <div class="week-card">
+    <div class="week-header" onclick="toggle('w4')">
+      <div><div class="week-num c-white">W4</div><div style="font-size:10px;color:rgba(232,232,228,0.3)">21–26 Jul</div></div>
+      <div><span class="fase-badge fase-base">BASE</span></div>
+      <div><div class="week-stat c-green">39.28 km</div><div class="week-stat-label">5 sesi</div></div>
+      <div><div class="week-stat">4j 41m 26d</div><div class="week-stat-label">durasi</div></div>
+      <div><div class="week-stat c-amber">2,876 kkal</div><div class="week-stat-label">kalori</div></div>
+      <div class="week-note">19 PR total</div>
+      <div class="chevron" id="chev-w4">▼</div>
+    </div>
+    <div class="session-table" id="w4">
+      <div class="table-header"><span>Day</span><span>Nama</span><span>Tanggal</span><span>Durasi</span><span>Jarak</span><span>Kalori</span><span>RE</span></div>
+      <div class="session-row"><span class="day-tag">D1</span><span class="session-name">Vida Loop — Kemaleman, jadi Tempo</span><span style="color:rgba(232,232,228,0.4)">21 Jul</span><span>34m 26d</span><span>5.01 km</span><span>381 kkal</span><span style="color:rgba(232,232,228,0.5)">47</span></div>
+      <div class="session-row"><span class="day-tag">D2</span><span class="session-name">Vida Loop — Z2 Kacau + Bayar Utang</span><span style="color:rgba(232,232,228,0.4)">22 Jul</span><span>59m 49d</span><span>8.05 km</span><span>581 kkal</span><span style="color:#FFBE32">76</span></div>
+      <div class="session-row"><span class="day-tag">D3</span><span class="session-name">Vida Loop — Kembali Nikmati Z2</span><span style="color:rgba(232,232,228,0.4)">24 Jul</span><span>45m 19d</span><span>6.03 km</span><span>435 kkal</span><span style="color:#1EC878">46</span></div>
+      <div class="session-row"><span class="day-tag">D4</span><span class="session-name">New Track 1.3 — Long Run Z2</span><span style="color:rgba(232,232,228,0.4)">25 Jul</span><span>1j 12m</span><span class="c-green">10.07 km</span><span>735 kkal</span><span style="color:#FFBE32">88</span></div>
+      <div class="session-row"><span class="day-tag">D5</span><span class="session-name">Kotwis 1.1 — Bukan Recovery Run 😅</span><span style="color:rgba(232,232,228,0.4)">26 Jul</span><span>1j 09m</span><span>10.12 km</span><span>744 kkal</span><span style="color:#FFBE32">80</span></div>
+      <div style="padding:8px 16px;font-size:11px;color:rgba(232,232,228,0.3);background:rgba(255,255,255,0.01)">Total: 39.28 km · 4j 41m · 2,876 kkal</div>
+    </div>
+  </div>
+
+  <!-- W5 -->
+  <div class="week-card">
+    <div class="week-header" onclick="toggle('w5')">
+      <div><div class="week-num c-white">W5</div><div style="font-size:10px;color:rgba(232,232,228,0.3)">28 Jul–2 Ags</div></div>
+      <div><span class="fase-badge fase-base">BASE</span></div>
+      <div><div class="week-stat c-green">43.26 km</div><div class="week-stat-label">5 sesi</div></div>
+      <div><div class="week-stat">5j 35m 00d</div><div class="week-stat-label">durasi</div></div>
+      <div><div class="week-stat c-amber">3,257 kkal</div><div class="week-stat-label">kalori</div></div>
+      <div class="week-note">Tempo pertama</div>
+      <div class="chevron" id="chev-w5">▼</div>
+    </div>
+    <div class="session-table" id="w5">
+      <div class="table-header"><span>Day</span><span>Nama</span><span>Tanggal</span><span>Durasi</span><span>Jarak</span><span>Kalori</span><span>RE</span></div>
+      <div class="session-row"><span class="day-tag">D1</span><span class="session-name">Vida Loop — Z2 Membosankan</span><span style="color:rgba(232,232,228,0.4)">28 Jul</span><span>1j 05m</span><span>8.01 km</span><span>596 kkal</span><span style="color:#1EC878">34</span></div>
+      <div class="session-row"><span class="day-tag">D2</span><span class="session-name">Vida Loop — TEMPO PERTAMA ⚡</span><span style="color:rgba(232,232,228,0.4)">29 Jul</span><span>49m 02d</span><span>8.01 km</span><span>647 kkal</span><span style="color:#FFBE32">93</span></div>
+      <div class="session-row"><span class="day-tag">D3</span><span class="session-name">Vida Loop — Zone 2 Again</span><span style="color:rgba(232,232,228,0.4)">31 Jul</span><span>50m 51d</span><span>6.01 km</span><span>475 kkal</span><span style="color:#1EC878">22</span></div>
+      <div class="session-row"><span class="day-tag">D4</span><span class="session-name">BTR Loop — Long Run Z2 🏆</span><span style="color:rgba(232,232,228,0.4)">01 Ags</span><span>1j 47m</span><span class="c-green">14.09 km</span><span>1,047 kkal</span><span style="color:#FFBE32">84</span></div>
+      <div class="session-row"><span class="day-tag">D5</span><span class="session-name">Vida Run — Recovery (RE: 15!) ⭐</span><span style="color:rgba(232,232,228,0.4)">02 Ags</span><span>1j 01m</span><span>7.13 km</span><span>492 kkal</span><span style="color:#1EC878">15</span></div>
+      <div style="padding:8px 16px;font-size:11px;color:rgba(232,232,228,0.3);background:rgba(255,255,255,0.01)">Total: 43.26 km · 5j 35m · 3,257 kkal</div>
+    </div>
+  </div>
+
+  <!-- W6 -->
+  <div class="week-card">
+    <div class="week-header" onclick="toggle('w6')">
+      <div><div class="week-num c-white">W6</div><div style="font-size:10px;color:rgba(232,232,228,0.3)">4–9 Ags</div></div>
+      <div><span class="fase-badge fase-base">BASE</span></div>
+      <div><div class="week-stat c-green">50.07 km</div><div class="week-stat-label">5 sesi</div></div>
+      <div><div class="week-stat">8j 36m 53d</div><div class="week-stat-label">durasi</div></div>
+      <div><div class="week-stat c-amber">4,622 kkal</div><div class="week-stat-label">kalori</div></div>
+      <div class="week-note">Cisadon 22.9km 🏔️</div>
+      <div class="chevron" id="chev-w6">▼</div>
+    </div>
+    <div class="session-table" id="w6">
+      <div class="table-header"><span>Day</span><span>Nama</span><span>Tanggal</span><span>Durasi</span><span>Jarak</span><span>Kalori</span><span>RE</span></div>
+      <div class="session-row"><span class="day-tag">D1</span><span class="session-name">Vida Loop — Easy Run</span><span style="color:rgba(232,232,228,0.4)">04 Ags</span><span>1j 08m</span><span>8.01 km</span><span>680 kkal</span><span style="color:#1EC878">43</span></div>
+      <div class="session-row"><span class="day-tag">D2</span><span class="session-name">Vida Loop — 4km Easy + 2km Tempo</span><span style="color:rgba(232,232,228,0.4)">06 Ags</span><span>44m 09d</span><span>6.02 km</span><span>501 kkal</span><span style="color:#1EC878">49</span></div>
+      <div class="session-row"><span class="day-tag">D3</span><span class="session-name">Vida Loop — Kurang Tidur (RE: 13)</span><span style="color:rgba(232,232,228,0.4)">07 Ags</span><span>42m 44d</span><span>5.07 km</span><span>372 kkal</span><span style="color:#1EC878">13</span></div>
+      <div class="session-row"><span class="day-tag">D4</span><span class="session-name">CISADON TRAIL — Alon Alon Asal Kelakon 🏔️🏆 <span class="trail-badge">Trail</span></span><span style="color:rgba(232,232,228,0.4)">08 Ags</span><span>4j 54m</span><span class="c-amber">22.87 km</span><span>2,462 kkal</span><span style="color:#F05050">200</span></div>
+      <div class="session-row"><span class="day-tag">D5</span><span class="session-name">Vida Run — Recovery Post-Cisadon</span><span style="color:rgba(232,232,228,0.4)">09 Ags</span><span>1j 07m</span><span>8.10 km</span><span>607 kkal</span><span style="color:#1EC878">40</span></div>
+      <div style="padding:8px 16px;font-size:11px;color:rgba(232,232,228,0.3);background:rgba(255,255,255,0.01)">Total: 50.07 km · 8j 36m · 4,622 kkal · D+ 981m</div>
+    </div>
+  </div>
+
+  <!-- W7 -->
+  <div class="week-card">
+    <div class="week-header" onclick="toggle('w7')">
+      <div><div class="week-num c-white">W7</div><div style="font-size:10px;color:rgba(232,232,228,0.3)">11–16 Ags</div></div>
+      <div><span class="fase-badge fase-base">BASE</span></div>
+      <div><div class="week-stat c-green">50.21 km</div><div class="week-stat-label">5 sesi</div></div>
+      <div><div class="week-stat">6j 12m 32d</div><div class="week-stat-label">durasi</div></div>
+      <div><div class="week-stat c-amber">3,747 kkal</div><div class="week-stat-label">kalori</div></div>
+      <div class="week-note">B2B 17+10km 🏆</div>
+      <div class="chevron" id="chev-w7">▼</div>
+    </div>
+    <div class="session-table" id="w7">
+      <div class="table-header"><span>Day</span><span>Nama</span><span>Tanggal</span><span>Durasi</span><span>Jarak</span><span>Kalori</span><span>RE</span></div>
+      <div class="session-row"><span class="day-tag">D1</span><span class="session-name">Vida Loop — Easy Run</span><span style="color:rgba(232,232,228,0.4)">11 Ags</span><span>58m 31d</span><span>8.02 km</span><span>603 kkal</span><span style="color:#1EC878">49</span></div>
+      <div class="session-row"><span class="day-tag">D2</span><span class="session-name">Vida Loop — Tempo + Fartlek ⚡</span><span style="color:rgba(232,232,228,0.4)">12 Ags</span><span>57m 35d</span><span>9.02 km</span><span>719 kkal</span><span style="color:#FFBE32">87</span></div>
+      <div class="session-row"><span class="day-tag">D3</span><span class="session-name">Vida Loop — Easy Run (RE: 13)</span><span style="color:rgba(232,232,228,0.4)">14 Ags</span><span>47m 55d</span><span>6.02 km</span><span>422 kkal</span><span style="color:#1EC878">13</span></div>
+      <div class="session-row"><span class="day-tag">D4</span><span class="session-name">17san — Long Run 17km Pagi Pertama 🌅🏆</span><span style="color:rgba(232,232,228,0.4)">15 Ags</span><span>2j 06m</span><span class="c-green">17.08 km</span><span>1,286 kkal</span><span style="color:#FFBE32">133</span></div>
+      <div class="session-row"><span class="day-tag">D5</span><span class="session-name">Vida Run — B2B Recovery 10km ⭐</span><span style="color:rgba(232,232,228,0.4)">16 Ags</span><span>1j 22m</span><span>10.07 km</span><span>717 kkal</span><span style="color:#1EC878">43</span></div>
+      <div style="padding:8px 16px;font-size:11px;color:rgba(232,232,228,0.3);background:rgba(255,255,255,0.01)">Total: 50.21 km · 6j 12m · 3,747 kkal · B2B: 17+10 km</div>
+    </div>
+  </div>
+
+  <!-- W8 -->
+  <div class="week-card" style="border-color:rgba(91,168,255,0.2)">
+    <div class="week-header" onclick="toggle('w8')">
+      <div><div class="week-num c-blue">W8</div><div style="font-size:10px;color:rgba(232,232,228,0.3)">18–22 Ags</div></div>
+      <div><span class="fase-badge fase-deload">DELOAD</span></div>
+      <div><div class="week-stat c-blue">13.04 km</div><div class="week-stat-label">2 sesi + MCO</div></div>
+      <div><div class="week-stat">1j 41m 20d</div><div class="week-stat-label">durasi</div></div>
+      <div><div class="week-stat c-amber">954 kkal</div><div class="week-stat-label">kalori</div></div>
+      <div class="week-note">MCO besok</div>
+      <div class="chevron" id="chev-w8">▼</div>
+    </div>
+    <div class="session-table" id="w8">
+      <div class="table-header"><span>Day</span><span>Nama</span><span>Tanggal</span><span>Durasi</span><span>Jarak</span><span>Kalori</span><span>RE</span></div>
+      <div class="session-row"><span class="day-tag">D1</span><span class="session-name">Vida Loop — Deload Easy Run</span><span style="color:rgba(232,232,228,0.4)">18 Ags</span><span>48m 17d</span><span>6.02 km</span><span>430 kkal</span><span style="color:#1EC878">21</span></div>
+      <div class="session-row"><span class="day-tag">D2</span><span class="session-name">Vida Loop — Deload Easy Run</span><span style="color:rgba(232,232,228,0.4)">20 Ags</span><span>53m 03d</span><span>7.03 km</span><span>524 kkal</span><span style="color:#1EC878">40</span></div>
+      <div class="session-row" style="background:rgba(91,168,255,0.05)"><span class="day-tag" style="color:#5BA8FF;background:rgba(91,168,255,0.1)">D3</span><span class="session-name" style="color:#5BA8FF">MCO — Fisioterapi (besok, 22 Ags)</span><span style="color:rgba(232,232,228,0.4)">22 Ags</span><span style="color:rgba(232,232,228,0.3)">—</span><span style="color:rgba(232,232,228,0.3)">—</span><span style="color:rgba(232,232,228,0.3)">—</span><span style="color:rgba(232,232,228,0.3)">—</span></div>
+      <div style="padding:8px 16px;font-size:11px;color:rgba(232,232,228,0.3);background:rgba(255,255,255,0.01)">Total sejauh ini: 13.04 km · 1j 41m · 954 kkal</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- W8 ANALYSIS -->
+<div class="section-title">Analisis W8 Deload</div>
+<div class="w8-box">
+  <div style="font-size:13px;font-weight:600;color:#5BA8FF;margin-bottom:10px">📋 Evaluasi 2 sesi deload sejauh ini</div>
+  <div class="alert ag">
+    <div><div class="atitle">D1 — Relative Effort 21 untuk 6km ✓</div>Sangat ringan — tubuh dalam mode recovery aktif yang benar. Deload bukan berarti tidak lari, tapi lari dengan intensitas sangat rendah.</div>
+  </div>
+  <div class="alert ag">
+    <div><div class="atitle">D2 — Relative Effort 40 untuk 7km ✓</div>Sedikit lebih tinggi dari D1 tapi masih sangat terkontrol. Cadence 85.2 spm konsisten di target meski pace santai.</div>
+  </div>
+  <div class="alert aa">
+    <div><div class="atitle">Volume 13km dari target 22km — wajar karena MCO menggantikan D3</div>MCO besok adalah keputusan yang tepat dan sesuai strategi yang sudah direncanakan. Setelah MCO, 2-3 hari recovery ringan sebelum W9 Build dimulai 1 September.</div>
+  </div>
+</div>
+
+<!-- GRAND TOTAL -->
+<div class="section-title">Grand total program</div>
+<div style="background:rgba(30,200,120,0.06);border:1px solid rgba(30,200,120,0.15);border-radius:12px;padding:16px;margin-bottom:16px">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px">
+    <div style="text-align:center"><div style="font-size:28px;font-weight:700;color:#1EC878">301.27</div><div style="font-size:11px;color:rgba(232,232,228,0.4);margin-top:2px">km total jarak</div></div>
+    <div style="text-align:center"><div style="font-size:28px;font-weight:700;color:#5BA8FF">42j 05m</div><div style="font-size:11px;color:rgba(232,232,228,0.4);margin-top:2px">total moving time</div></div>
+    <div style="text-align:center"><div style="font-size:28px;font-weight:700;color:#FFBE32">23,179</div><div style="font-size:11px;color:rgba(232,232,228,0.4);margin-top:2px">kkal terbakar</div></div>
+    <div style="text-align:center"><div style="font-size:28px;font-weight:700;color:#e8e8e4">34</div><div style="font-size:11px;color:rgba(232,232,228,0.4);margin-top:2px">total sesi</div></div>
+  </div>
+  <div style="margin-top:14px;font-size:12px;color:rgba(232,232,228,0.4);text-align:center;line-height:1.6">
+    Rata-rata per sesi: <strong style="color:#e8e8e4">8.86 km · 1j 14m</strong> &nbsp;|&nbsp; 
+    Trail: <strong style="color:#FFBE32">43.4 km (2 sesi)</strong> &nbsp;|&nbsp;
+    Road: <strong style="color:#e8e8e4">257.9 km (32 sesi)</strong>
+  </div>
+</div>
+
+<div class="footer">Ali Yakub Biantoro · Program BTS100 35km · Data dari Strava · Juli–Agustus 2026</div>
+
+<script>
+function toggle(id) {
+  const body = document.getElementById(id);
+  const chev = document.getElementById('chev-' + id);
+  const open = body.classList.toggle('open');
+  chev.classList.toggle('open', open);
+}
+// Buka W8 by default
+toggle('w8');
+</script>
+
+</body>
+</html>
